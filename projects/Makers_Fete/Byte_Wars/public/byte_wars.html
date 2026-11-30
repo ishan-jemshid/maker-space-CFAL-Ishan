@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byte Wars - Decoding Challenge</title>
+    <link rel="stylesheet" href="byte_wars.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="title">BYTE WARS</div>
+        <div class="controls-container">
+            <button class="mode-btn" id="modeBtn">Mode: Medium</button>
+            <div id="timer">02:00:00</div>
+            <button class="settings-btn" id="settingsBtn" title="Settings">⚙</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="input-section">
+            <input type="text" id="msgInput" autofocus autocomplete="off" spellcheck="false">
+        </div>
+        <div class="history-box" id="historyBox"></div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <h3>Timer Settings</h3>
+            <div class="modal-field">
+                <label for="timeInput">Time (Minutes)</label>
+                <input type="number" id="timeInput" value="120" min="1">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn" id="cancelSettings">Cancel</button>
+                <button class="btn btn-primary" id="saveSettings">Reset & Apply</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="byte_wars.js"></script>
+</body>
+</html>

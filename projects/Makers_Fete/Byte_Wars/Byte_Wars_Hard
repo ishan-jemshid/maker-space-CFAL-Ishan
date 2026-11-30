@@ -1,0 +1,95 @@
+# Byte Wars - decoding challange - Medium
+
+def digit_sum(a,b):
+    c = a + b
+    if c > 9:
+        c = c - 9
+    return c
+
+def binary(x):
+    if x > 0:
+        binary = ""
+        while x != 0:
+            binary = str(x % 2) + binary
+            x //= 2
+        return binary
+    else:
+        return ""
+
+while 1:
+    msg = input("Enter a message : ")
+    out = ""
+    last_char = ""
+    dig_sum = 0
+    hexadec = ['0','1','2','3','4','5','6','7','8','9','a','b','c','d','e','f']
+    vow = ["a","e","i","o","u","A","E","I","O","U"]
+    no_vow = 0 # vowels
+    no_spcs = 0 #spaces
+    no_spqs = 0
+    inbracks = 0
+
+
+
+    #Traversing the main string
+    for char in msg:
+
+        if (char == "(") or (inbracks == 1):
+            if dig_sum != 0:
+                out += str(dig_sum)
+                
+            out += char
+            if char == "(":
+                inbracks = 1
+                no_spqs += 1
+            elif char == ")":
+                no_spqs += 1
+                inbracks = 0
+
+        else:
+
+            # Sum of digits part
+            if char.isdigit():
+                dig_sum = digit_sum(int(char),dig_sum)
+            
+            if (not char.isdigit()) and last_char.isdigit():
+                out += str(dig_sum)
+                dig_sum = 0
+
+            # Charachter part
+            if char.isalpha():
+                if char in vow:
+                    no_vow += 1
+                if char.istitle():
+                    out += char.lower()
+                else:
+                    out += char.title()
+
+
+            if (not char.isalnum()) and (not char.isspace()):
+                no_spqs += 1
+                out += "("+str(no_spqs)+")"
+            
+            #Spaces
+            if char.isspace():
+                out += "-"
+                no_spcs += 1
+            
+            #Info on last character
+            last_char = char
+
+    #If dig_sum isnt printed out yet
+    if dig_sum != 0:
+        out += str(dig_sum)
+    
+    #No:Spaces as brackets
+    out += "[" * no_spcs
+
+    #No:vowels in binary + bracket close
+    out += (binary(no_vow))
+
+    out += "]" * no_spcs
+    
+    print(out)
+
+
+    print(str(((len(msg)//16)*10))+(hexadec[len(msg) % 16]))
