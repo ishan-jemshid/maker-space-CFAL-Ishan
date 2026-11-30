@@ -1,0 +1,208 @@
+{
+ "name": "01_fork",
+ "description": "One junction: dead end to the left, goal straight on then right.",
+ "units": "metres; origin bottom-left of arena, x right, y up",
+ "arena_size_m": [
+  3.6576,
+  3.6576
+ ],
+ "line_width_m": 0.03,
+ "line_color": "black",
+ "friction": 0.8,
+ "friction_variation": 0.03,
+ "start": {
+  "node": "n30",
+  "point": [
+   2.1,
+   0.45
+  ],
+  "heading_deg": 90.0,
+  "bar": [
+   [
+    1.95,
+    0.45
+   ],
+   [
+    2.25,
+    0.45
+   ]
+  ],
+  "note": "bot placed on the empty side of the bar, facing along heading_deg, all sensors on white"
+ },
+ "finish": {
+  "node": "n55",
+  "center": [
+   3.1,
+   3.0516
+  ],
+  "size_m": 0.2032,
+  "angle_deg": 90.0,
+  "corners": [
+   [
+    2.9984,
+    3.1532
+   ],
+   [
+    3.2016,
+    3.1532
+   ],
+   [
+    3.2016,
+    2.95
+   ],
+   [
+    2.9984,
+    2.95
+   ]
+  ]
+ },
+ "segments": [
+  [
+   [
+    2.1,
+    0.45
+   ],
+   [
+    2.1,
+    0.95
+   ]
+  ],
+  [
+   [
+    2.1,
+    0.95
+   ],
+   [
+    1.1,
+    0.95
+   ]
+  ],
+  [
+   [
+    2.1,
+    0.95
+   ],
+   [
+    2.1,
+    1.95
+   ]
+  ],
+  [
+   [
+    2.1,
+    1.95
+   ],
+   [
+    1.1,
+    1.95
+   ]
+  ],
+  [
+   [
+    2.1,
+    1.95
+   ],
+   [
+    3.1,
+    1.95
+   ]
+  ],
+  [
+   [
+    3.1,
+    1.95
+   ],
+   [
+    3.1,
+    2.95
+   ]
+  ]
+ ],
+ "nodes": {
+  "n30": [
+   2.1,
+   0.45
+  ],
+  "n31": [
+   2.1,
+   0.95
+  ],
+  "n11": [
+   1.1,
+   0.95
+  ],
+  "n33": [
+   2.1,
+   1.95
+  ],
+  "n53": [
+   3.1,
+   1.95
+  ],
+  "n55": [
+   3.1,
+   2.95
+  ],
+  "n13": [
+   1.1,
+   1.95
+  ]
+ },
+ "edges": [
+  {
+   "a": "n30",
+   "b": "n31",
+   "length": 0.5
+  },
+  {
+   "a": "n31",
+   "b": "n11",
+   "length": 1.0
+  },
+  {
+   "a": "n31",
+   "b": "n33",
+   "length": 1.0
+  },
+  {
+   "a": "n33",
+   "b": "n13",
+   "length": 1.0
+  },
+  {
+   "a": "n33",
+   "b": "n53",
+   "length": 1.0
+  },
+  {
+   "a": "n53",
+   "b": "n55",
+   "length": 1.0
+  }
+ ],
+ "shortest_path": {
+  "nodes": [
+   "n30",
+   "n31",
+   "n33",
+   "n53",
+   "n55"
+  ],
+  "length": 3.5
+ },
+ "route_lengths": [
+  3.5
+ ],
+ "checkpoints": [
+  [
+   2.1,
+   0.95
+  ],
+  [
+   2.1,
+   1.95
+  ]
+ ],
+ "n_dead_ends": 2,
+ "n_junctions": 2
+}
