@@ -1,92 +1,29 @@
 #include <Servo.h>
 
-Servo myESC;
-const int IR = 8;
+Servo myServo;
 
-unsigned long initime = 0;
+const int servoPin = 9;    // PWM signal wire connected to Digital Pin 9
 
-int count = 0;
-bool lastState = LOW;
-long rpm = 0;
+// DS51160 Pulse Widths (500us to 2500us full range)
+// Note: For the 180° model, 0° = 500us and 90° = 1500us.
+// If you have the 270° model, change pos90 to 1167.
+const int pos0 = 500;      // 0 degrees
+const int pos90 = 1500;    // 90 degrees
 
-int speed = 0;
-int step = 0;
+const int waitTime = 1000; // Pause time at each end in milliseconds (1000ms = 1 second)
 
 void setup() {
-  Serial.begin(9600);
-  myESC.attach(9);
-
-  pinMode(IR, INPUT);
-  count = 0;
-
-  Serial.println("ESC_CALLIBERATION");
-  Serial.println("5. Press Enter in Serial Monitor when if the ESC battery is unplugged");
-  
-  while (Serial.available() == 0) {} // Wait for user to press Enter
-  while (Serial.available() > 0) { Serial.read(); } // Clear buffer
-  
-  Serial.println("Sending-Max-Throttle");
-  myESC.writeMicroseconds(2050);  //2050 instead of 2000 since during testing closest I could get it to max out was at 2050
-  
-  Serial.println("3. Plug in the ESC battery");
-  Serial.println("5. Press Enter in Serial Monitor after the beeps.");
-
-  while (Serial.available() == 0) {} // Wait for user to press Enter
-  while (Serial.available() > 0) { Serial.read(); } // Clear buffer
-
-  Serial.println("Sending MIN throttle (1000 us)...");
-
-  myESC.writeMicroseconds(942); //942 instead of 1000 since during testing I could get the min to be at exactly 942
-  
-  Serial.println("Calibration Complete");
+  myServo.attach(servoPin, 500, 2500); // Attach servo with exact pulse limits
+  myServo.writeMicroseconds(pos0);     // Start at 0 degrees
+  delay(1000);                         // Wait 1 second before starting loop
 }
 
-
 void loop() {
+  // Move to 90 degrees
+  myServo.writeMicroseconds(pos90);
+  delay(waitTime);
 
-  Serial.print("Speed : ");
-  while (Serial.available() == 0) {}
-
-  int temp_speed = Serial.parseInt();
-
-  while (Serial.available() > 0) {
-    Serial.read(); 
-
-  }
-  
-    Serial.println(temp_speed);
-
-    if (temp_speed > speed){
-      step = 1;
-    }
-    else{
-      step = -1;
-    }
-
-  while (temp_speed != round(speed)) {
-    speed = speed + step;
-    myESC.writeMicroseconds(speed);
-    delay(3);
-  }
-  myESC.writeMicroseconds(temp_speed);
-  speed = temp_speed;
-
-
-  initime = millis();
-  count = 0;
-  
-  while (millis()-initime <= 5000){
-  int senState = digitalRead(IR);
-      if (senState != lastState) {
-    lastState = senState;
-//    Serial.println(count);
-    count = count + 1;
-    }
-  }
-
-  Serial.print("rotations = ");
-  Serial.println(count/2);
-  rpm = (count*6L);
-  Serial.println(rpm);
-
+  // Move back to 0 degrees
+  myServo.writeMicroseconds(pos0);
+  delay(waitTime);
 }
